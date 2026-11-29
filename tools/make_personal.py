@@ -2,8 +2,9 @@
 """Plantilla editorial de la cuenta PERSONAL (Miguel Fruto): Lora + DM Sans, fondo crema, barra lateral verde.
 Uso: python3 -I make_personal.py piezas.json salida_dir"""
 import json, subprocess, sys, tempfile
-from html import escape
 from pathlib import Path
+HEAD = str(Path(__file__).resolve().parent.parent / 'images/personal-v2/avatar/avatar_fieltro_cabeza.png')
+from html import escape
 
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,6 +20,8 @@ ol{list-style:none}
 ol li{display:flex;gap:34px;align-items:baseline;font-size:41px;line-height:1.3;padding:22px 0;border-top:1px solid rgba(31,41,51,.25)}
 ol li b{font-family:'Lora',serif;font-size:46px;color:#0F766E;font-weight:600;min-width:70px}
 .num{font-family:'Lora',serif;font-size:260px;font-weight:700;color:#0F766E;line-height:.9;opacity:.9}
+.badge{position:absolute;top:20px;right:110px;width:150px;height:150px;border-radius:50%;border:5px solid #B98B5E;overflow:hidden;box-shadow:0 4px 10px rgba(60,40,20,.25)}
+.badge img{width:100%;height:100%;display:block}
 .foot{font-family:'Lora',serif;font-style:italic;font-size:34px;color:#52606D;display:flex;justify-content:space-between}
 """
 
@@ -27,7 +30,8 @@ def shell(inner): return f"<!DOCTYPE html><html lang='es'><head><meta charset='u
 def card(p):
     acc = f"<br><em>{escape(p['accent'])}</em>" if p.get("accent") else ""
     items = "".join(f"<li><b>{i+1:02d}</b><span>{escape(t)}</span></li>" for i, t in enumerate(p.get("items", [])))
-    return shell(f"<div><div class='kick'>{escape(p.get('kicker',''))}</div><h1>{escape(p['title'])}{acc}</h1></div><ol>{items}</ol><div class='foot'><span>— Miguel Fruto · migfru</span></div>")
+    badge = f"<div class='badge'><img src='file://{HEAD}'></div>" if p.get("avatar") else ""
+    return shell(f"{badge}<div><div class='kick'>{escape(p.get('kicker',''))}</div><h1>{escape(p['title'])}{acc}</h1></div><ol>{items}</ol><div class='foot'><span>— Miguel Fruto · migfru</span></div>")
 
 def slide(p, i, n, s):
     if i == 0:

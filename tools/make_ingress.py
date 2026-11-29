@@ -6,7 +6,7 @@ from html import escape as E
 from pathlib import Path
 from PIL import Image
 
-AV = "/home/claude/li/src/avatar/avatar_caja_crop.png"
+AV = str(Path(__file__).resolve().parent.parent / "images/personal-v2/avatar/avatar_fieltro_v2.png")
 N = 9
 KICK = "ingress-nginx · guía de decisión"
 
@@ -37,7 +37,7 @@ td.b{font-weight:700;color:#0F766E}
 td.b span{display:block;font-weight:400;font-size:27px;color:#52606D;margin-top:4px}
 .bar{height:62px;display:flex;align-items:center;padding-left:22px;color:#fff;font-weight:700;font-size:34px}
 .lab{font-size:30px;color:#3E4C59;margin:22px 0 8px}
-.av{position:absolute;right:50px;bottom:140px}
+.av{position:absolute;right:50px;bottom:140px;clip-path:inset(0 0 9% 0 round 0 0 40px 40px);filter:drop-shadow(0 6px 8px rgba(60,40,20,.3))}
 """
 
 def shell(inner):
@@ -157,7 +157,8 @@ def main():
     pages = []
     for i, fn in enumerate(SLIDES, 1):
         png = out / f"_s{i}.png"; shot(fn(), str(png)); pages.append(Image.open(png).convert("RGB"))
-    pages[0].save(out / "L-046_carrusel.pdf", save_all=True, append_images=pages[1:])
+    suf = sys.argv[2] if len(sys.argv) > 2 else ""
+    pages[0].save(out / f"L-046_carrusel{suf}.pdf", save_all=True, append_images=pages[1:])
     print("ok", len(pages))
 
 if __name__ == "__main__": main()
