@@ -1,7 +1,7 @@
 # linkedin-assets
 Imágenes y PDFs de carrusel para publicaciones de LinkedIn (cuenta personal y página de empresa).
 - `images/personal-v2/`: cuenta personal (estilo editorial crema/verde, Lora + DM Sans).
-- `images/devup/`: página de empresa (azul marino, Inter).
+- `images/devup/`: página de empresa (paleta institucional navy #17213A y cian #06C6D8, Inter, logo oficial en el pie; `images/devup/marca/`).
 - `images/` (raíz): piezas antiguas; no usar para piezas nuevas.
 - `tools/make_personal.py` y `tools/make_devup.py`: generan PNG 1080x1350 y PDF de carrusel desde un JSON.
   Uso: `python3 -I tools/make_personal.py piezas.json salida/` y `python3 -I tools/make_devup.py piezas.json salida/ devup`.
@@ -17,7 +17,7 @@ Imágenes y PDFs de carrusel para publicaciones de LinkedIn (cuenta personal y p
 ## Tremo, mascota de DevUp (`images/devup/tremo/`)
 Solo para la página de DevUp; nunca en la cuenta personal. Cachorro de oso de anteojos con cinco distintivos obligatorios:
 flecha ^ crema en el pecho, manchas en forma de llaves { } en los ojos, anteojos redondos azules, chaleco azul profundo abierto y placa "v1.0".
-Paleta: #0A1628, #15458C, #1E88E5, #90CAF9, #F4E4C4 (+ blanco en brillos y placa).
+Paleta institucional: #17213A, #0A8A9B, #06C6D8, #9BEAF2, #F4E4C4 (+ blanco en brillos y placa).
 - `tremo_master.svg/png`: referencia oficial plana a 5 colores.
 - `tremo_1tinta`, `tremo_silueta`, `tremo_sticker` (contorno blanco para fondos oscuros).
 - `tremo_vinilo_base.png`: base 3D para posts; `tremo_plastilina_base.png`: base para videos.

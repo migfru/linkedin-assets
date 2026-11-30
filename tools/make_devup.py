@@ -57,8 +57,8 @@ LOGO = Path(__file__).resolve().parent.parent / "images" / "devup" / "marca" / "
 
 
 def sign_html(p):
-    """Pie: logo de DevUp si la pieza trae "logo": true (solo tema devup); si no, el texto de firma."""
-    if p.get("logo") and TH is THEMES["devup"] and LOGO.exists():
+    """Pie: logo oficial de DevUp por defecto en el tema devup ("logo": false lo quita); en personal, el texto de firma."""
+    if p.get("logo", True) and TH is THEMES["devup"] and LOGO.exists():
         return f'<img src="file://{LOGO}" alt="DevUp Consulting" style="height:54px">'
     return f"<span>{TH['sign']}</span>"
 
