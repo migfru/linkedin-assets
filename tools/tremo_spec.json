@@ -7,19 +7,32 @@
   "distintivos_obligatorios": [
     "flecha ^ crema en el pecho, visible entre el chaleco abierto",
     "manchas crema en forma de llaves { } alrededor de los ojos",
-    "anteojos redondos azules #1E88E5",
-    "chaleco abierto azul profundo #15458C con dos bolsillos",
-    "placa azul con 'v1.0' en blanco en el lado derecho del chaleco"
+    "anteojos redondos cian #06C6D8",
+    "chaleco abierto cian oscuro #0A8A9B con dos bolsillos",
+    "placa cian con 'v1.0' en blanco en el lado derecho del chaleco"
   ],
-  "paleta": {"navy": "#0A1628", "azul_profundo": "#15458C", "azul": "#1E88E5", "hielo": "#90CAF9", "crema": "#F4E4C4"},
-  "tecnicas_permitidas": ["plano (master)", "vinilo 3D", "plastilina"],
-  "tecnicas_prohibidas": ["fieltro", "carton"],
+  "paleta": {
+    "navy": "#17213A",
+    "chaleco_cian_oscuro": "#0A8A9B",
+    "cian": "#06C6D8",
+    "cian_claro": "#9BEAF2",
+    "crema": "#F4E4C4"
+  },
+  "tecnicas_permitidas": [
+    "plano (master)",
+    "vinilo 3D",
+    "plastilina"
+  ],
+  "tecnicas_prohibidas": [
+    "fieltro",
+    "carton"
+  ],
   "uso_en_tarjetas": "En make_devup.py agrega \"tremo\": true a la pieza: pone el sticker abajo a la derecha (tarjeta, y portada y cierre del carrusel) y estrecha la columna de texto. Revisa visualmente que no tape texto.",
   "vinilo_figma": {
     "fileKey": "Y2EfVujvA97Ynj37nUszmK",
     "modelo": "gpt-image-2.5-flare",
     "tamano": "1024x1024",
-    "plantilla_prompt": "Designer vinyl art toy, 3D render, collectible figure product shot. A spectacled bear cub mascot: matte dark navy-black body. Signature marks that must be clearly visible: cream markings around the eyes shaped like curly braces \"{\" on the left and \"}\" on the right; round bright blue (#1E88E5) glasses over the eyes; a bold cream upward chevron \"^\" marking on its chest; light ice-blue (#90CAF9) inner ears; cream muzzle. Wears an open deep blue (#15458C) utility vest with two pockets and small light-blue buttons; small bright blue badge on the vest reading \"v1.0\" in white. {POSE_Y_ESCENA}. Smooth satin vinyl, chunky simplified proportions, clean silhouette. Full body, centered, plain soft off-white background, soft studio light. No other text.",
+    "plantilla_prompt": "Designer vinyl art toy, 3D render, collectible figure product shot. A spectacled bear cub mascot: matte dark navy (#17213A) body. Signature marks that must be clearly visible: cream markings around the eyes shaped like curly braces \"{\" on the left and \"}\" on the right; round bright cyan (#06C6D8) glasses over the eyes; a bold cream upward chevron \"^\" marking on its chest; light cyan (#9BEAF2) inner ears; cream muzzle. Wears an open dark teal-cyan (#0A8A9B) utility vest with two pockets and small light-cyan buttons; small bright cyan badge on the vest reading \"v1.0\" in white. {POSE_Y_ESCENA}. Smooth satin vinyl, chunky simplified proportions, clean silhouette. Full body, centered, plain soft off-white background, soft studio light. No other text.",
     "pose_por_defecto": "Sturdy confident stance, feet planted, chest out, one paw on hip, head slightly tilted with curiosity and a small determined smile, holding up a small glowing translucent ice-blue cube in the other paw"
   },
   "tono_a_expresion": {
@@ -29,5 +42,6 @@
     "logro o aniversario": "celebrando: big open smile, eyes closed, both paws up",
     "guia o consejo": "explicando: friendly smile, one paw raised with finger up",
     "error comun o dato inesperado": "sorprendido: wide eyes, glasses slightly slipping"
-  }
+  },
+  "nota_paleta": "Colores institucionales de DevUp (logo de devup.com.co). tremo_vinilo_base.png y tremo_plastilina_base.png siguen en la paleta anterior: regenerarlos antes de usarlos."
 }

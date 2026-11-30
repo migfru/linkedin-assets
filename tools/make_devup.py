@@ -13,7 +13,7 @@ from html import escape
 from pathlib import Path
 
 THEMES = {
- "devup": dict(bg="#0A1628", fg="#FFFFFF", top="#90CAF9", acc="#1E88E5", body="#E3F2FD", line="rgba(144,202,249,.25)", foot="#90CAF9", sign="DevUp Consulting"),
+ "devup": dict(bg="#17213A", fg="#FFFFFF", top="#06C6D8", acc="#06C6D8", body="#E6F7FA", line="rgba(6,198,216,.25)", foot="#9BEAF2", sign="DevUp Consulting"),
  "personal": dict(bg="#F5F1E8", fg="#1F2933", top="#0F766E", acc="#0F766E", body="#3E4C59", line="rgba(31,41,51,.18)", foot="#52606D", sign="Miguel Fruto · migfru"),
 }
 TH = THEMES["devup"]
