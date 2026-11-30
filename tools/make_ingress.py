@@ -6,7 +6,7 @@ from html import escape as E
 from pathlib import Path
 from PIL import Image
 
-AV = str(Path(__file__).resolve().parent.parent / "images/personal-v2/avatar/avatar_fieltro_v2.png")
+AV = str(Path(__file__).resolve().parent.parent / "images/personal-v2/avatar/avatar_fieltro_v4.png")
 N = 9
 KICK = "ingress-nginx · guía de decisión"
 

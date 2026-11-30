@@ -3,7 +3,7 @@
 Uso: python3 -I make_personal.py piezas.json salida_dir"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
-HEAD = str(Path(__file__).resolve().parent.parent / 'images/personal-v2/avatar/avatar_fieltro_cabeza.png')
+HEAD = str(Path(__file__).resolve().parent.parent / 'images/personal-v2/avatar/avatar_fieltro_v4_cabeza.png')
 from html import escape
 
 CSS = """
