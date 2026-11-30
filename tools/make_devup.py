@@ -70,7 +70,7 @@ def slide_html(p, idx, total, s):
     head = f"<h1>{escape(s['title'])}</h1>" if first else f"<div class='num'>{idx}</div><h2>{escape(s['title'])}</h2>"
     body = f"<p class='body'>{escape(s['body'])}</p>" if s.get("body") else ""
     if tremo:
-        extra += "p.body{max-width:520px}"
+        extra += "p.body{max-width:520px}.tremo{bottom:130px;height:430px}"
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}{extra}</style></head><body>{tremo}
 <div class="top">{escape(p.get('kicker',''))}</div>
 <div>{head}{body}</div>
