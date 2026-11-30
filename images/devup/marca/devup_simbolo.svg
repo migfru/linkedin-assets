@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fondo: Navy Glaciar con esquinas redondeadas — visible en cualquier tema de navegador -->
+  <rect width="100" height="100" rx="18" ry="18" fill="#17213A"/>
+  <!--
+    Símbolo DevUp (</>) escalado al 6.53% y centrado.
+    Original: viewBox 1224.87×946.87 (121.svg del Brand Book)
+    Scale: 80/1224.87 = 0.0653 | translate(10,19) para centrar
+  -->
+  <g transform="translate(10,19) scale(0.0653)">
+    <!-- Barra diagonal central — blanco -->
+    <path fill="#FFFFFF" d="M365.8,946.87L629.59,115.56C651.33,47.06,714.92.52,786.79.52h57.22s-263.79,831.31-263.79,831.31c-21.74,68.5-85.33,115.04-157.2,115.04h-57.22Z"/>
+    <!-- Chevron derecho inferior — blanco -->
+    <path fill="#FFFFFF" d="M619.57,946.87h349.94c71.87,0,135.46-46.54,157.2-115.04l19.95-62.87h-470.63l-56.45,177.91Z"/>
+    <!-- Trazo diagonal derecho — blanco -->
+    <path fill="#FFFFFF" d="M911.81,25.9l-78.65,247.88,313.5,495.18,55.43-174.67c14.73-46.41,8.19-96.96-17.85-138.1L911.81,25.9Z"/>
+    <!-- Chevron izquierdo superior — Cian Glaciar #06c6d8 -->
+    <path fill="#06c6d8" d="M590.23.52H240.29C168.43.52,104.84,47.06,83.1,115.56l-19.95,62.87h470.63L590.23.52Z"/>
+    <!-- Trazo diagonal izquierdo — Cian Glaciar -->
+    <path fill="#06c6d8" d="M63.15,178.43L7.72,353.1c-14.73,46.41-8.19,96.96,17.85,138.1l272.42,430.29,78.65-247.88L63.15,178.43Z"/>
+  </g>
+</svg>

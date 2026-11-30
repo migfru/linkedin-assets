@@ -53,6 +53,16 @@ def tremo_html(p):
     return extra, f'<img class="tremo" src="file://{img}" alt="">'
 
 
+LOGO = Path(__file__).resolve().parent.parent / "images" / "devup" / "marca" / "devup_logo.svg"
+
+
+def sign_html(p):
+    """Pie: logo de DevUp si la pieza trae "logo": true (solo tema devup); si no, el texto de firma."""
+    if p.get("logo") and TH is THEMES["devup"] and LOGO.exists():
+        return f'<img src="file://{LOGO}" alt="DevUp Consulting" style="height:54px">'
+    return f"<span>{TH['sign']}</span>"
+
+
 def card_html(p):
     items = "".join(f"<li>{escape(i)}</li>" for i in p.get("items", []))
     accent = f"<br><span>{escape(p['accent'])}</span>" if p.get("accent") else ""
@@ -61,7 +71,7 @@ def card_html(p):
 <div class="top">{escape(p.get('kicker',''))}</div>
 <div><h1>{escape(p['title'])}{accent}</h1></div>
 <ul>{items}</ul>
-<div class="foot"><span>{TH['sign']}</span></div></body></html>"""
+<div class="foot">{sign_html(p)}</div></body></html>"""
 
 
 def slide_html(p, idx, total, s):
@@ -74,7 +84,7 @@ def slide_html(p, idx, total, s):
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}{extra}</style></head><body>{tremo}
 <div class="top">{escape(p.get('kicker',''))}</div>
 <div>{head}{body}</div>
-<div class="foot"><span>{TH['sign']}</span><span>{idx + 1}/{total}</span></div></body></html>"""
+<div class="foot">{sign_html(p)}<span>{idx + 1}/{total}</span></div></body></html>"""
 
 
 def shot(html, out_png):
