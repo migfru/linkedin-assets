@@ -51,7 +51,7 @@ def kick(): return f"<div class='kick'>{E(KICK)}</div>"
 def s1():
     return shell(f"{kick()}<div><h1>¿Qué reemplaza a ingress-nginx?<br><em>Depende de lo que ya tengas.</em></h1>"
         f"<p class='sub' style='margin-top:44px;max-width:640px'>Documentación oficial y casos reales de CERN, Boeing, Zapier y Qovery.</p></div>"
-        f"<img class='av' src='file://{AV}' width='330'>{foot(1)}")
+        f"{foot(1)}")
 
 def s2():
     return shell(f"{kick()}<div><h2>Qué se retiró, y qué no</h2><ul class='l'>"
@@ -141,7 +141,7 @@ def s9():
         "<li style='font-size:29px;padding:13px 0 13px 40px'><b>Casos:</b> CNCF (16 abr y 25 may 2026), Zapier (12 dic 2025), Qovery (feb y oct 2026)</li></ul>"
         "<p class='src' style='font-size:27px'>Los enlaces completos están en el texto del post.</p>"
         "<p style='font-family:Lora,serif;font-weight:700;font-size:62px;line-height:1.15;margin-top:36px;max-width:560px'>¿Qué elegiste <em style='color:#0F766E'>y por qué?</em></p></div>"
-        f"<img class='av' src='file://{AV}' width='250' style='bottom:165px;right:60px'>{foot(9)}")
+        f"{foot(9)}")
 
 SLIDES = [s1, s2, s3, s4, s5, s6, s7, s8, s9]
 
