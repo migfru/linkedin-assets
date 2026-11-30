@@ -41,10 +41,23 @@ def css():
     return t
 
 
+TREMO_DIR = Path(__file__).resolve().parent.parent / "images" / "devup" / "tremo"
+
+
+def tremo_html(p):
+    """Tremo (mascota de DevUp) abajo a la derecha si la pieza trae "tremo": true. Solo tema devup."""
+    if not p.get("tremo") or TH is not THEMES["devup"]:
+        return "", ""
+    img = TREMO_DIR / "tremo_sticker.png"
+    extra = "ul{max-width:520px}li{font-size:36px}.tremo{position:absolute;right:36px;bottom:36px;height:470px}"
+    return extra, f'<img class="tremo" src="file://{img}" alt="">'
+
+
 def card_html(p):
     items = "".join(f"<li>{escape(i)}</li>" for i in p.get("items", []))
     accent = f"<br><span>{escape(p['accent'])}</span>" if p.get("accent") else ""
-    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}</style></head><body>
+    extra, tremo = tremo_html(p)
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}{extra}</style></head><body>{tremo}
 <div class="top">{escape(p.get('kicker',''))}</div>
 <div><h1>{escape(p['title'])}{accent}</h1></div>
 <ul>{items}</ul>
@@ -53,9 +66,12 @@ def card_html(p):
 
 def slide_html(p, idx, total, s):
     first = idx == 0
+    extra, tremo = tremo_html(p) if (first or idx == total - 1) else ("", "")
     head = f"<h1>{escape(s['title'])}</h1>" if first else f"<div class='num'>{idx}</div><h2>{escape(s['title'])}</h2>"
     body = f"<p class='body'>{escape(s['body'])}</p>" if s.get("body") else ""
-    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}</style></head><body>
+    if tremo:
+        extra += "p.body{max-width:520px}"
+    return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>{css()}{extra}</style></head><body>{tremo}
 <div class="top">{escape(p.get('kicker',''))}</div>
 <div>{head}{body}</div>
 <div class="foot"><span>{TH['sign']}</span><span>{idx + 1}/{total}</span></div></body></html>"""

@@ -22,4 +22,5 @@ Paleta: #0A1628, #15458C, #1E88E5, #90CAF9, #F4E4C4 (+ blanco en brillos y placa
 - `tremo_1tinta`, `tremo_silueta`, `tremo_sticker` (contorno blanco para fondos oscuros).
 - `tremo_vinilo_base.png`: base 3D para posts; `tremo_plastilina_base.png`: base para videos.
 - `referencias/`: giro 360, expresiones, construcción y detalles (con fallas anotadas en la guía; el master manda).
-No usar fieltro para Tremo: el fieltro es la técnica del avatar de la cuenta personal.
+No usar fieltro ni cartón para Tremo: son técnicas del avatar de la cuenta personal.
+- Reglas y plantilla de prompt para vinilo: `tools/tremo_spec.json`. En `make_devup.py`, `"tremo": true` en una pieza pone el sticker abajo a la derecha.
