@@ -48,7 +48,7 @@ def tremo_html(p):
     """Tremo (mascota de DevUp) abajo a la derecha si la pieza trae "tremo": true. Solo tema devup."""
     if not p.get("tremo") or TH is not THEMES["devup"]:
         return "", ""
-    img = TREMO_DIR / "tremo_sticker.png"
+    img = TREMO_DIR / (p["tremo"] if isinstance(p["tremo"], str) else "tremo_sticker.png")
     extra = "ul{max-width:520px}li{font-size:36px}.tremo{position:absolute;right:36px;bottom:36px;height:470px}"
     return extra, f'<img class="tremo" src="file://{img}" alt="">'
 
