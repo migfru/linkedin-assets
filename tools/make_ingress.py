@@ -6,7 +6,7 @@ from html import escape as E
 from pathlib import Path
 from PIL import Image
 
-AV = str(Path(__file__).resolve().parent.parent / "images/personal-v2/avatar/avatar_fieltro_v4.png")
+POSES = Path(__file__).resolve().parent.parent / "images/personal-v2/avatar/poses"
 N = 9
 KICK = "ingress-nginx · guía de decisión"
 
@@ -37,7 +37,7 @@ td.b{font-weight:700;color:#0F766E}
 td.b span{display:block;font-weight:400;font-size:27px;color:#52606D;margin-top:4px}
 .bar{height:62px;display:flex;align-items:center;padding-left:22px;color:#fff;font-weight:700;font-size:34px}
 .lab{font-size:30px;color:#3E4C59;margin:22px 0 8px}
-.av{position:absolute;right:50px;bottom:140px;clip-path:inset(0 0 9% 0 round 0 0 40px 40px);filter:drop-shadow(0 6px 8px rgba(60,40,20,.3))}
+.av{position:absolute}
 """
 
 def shell(inner):
@@ -50,8 +50,8 @@ def kick(): return f"<div class='kick'>{E(KICK)}</div>"
 
 def s1():
     return shell(f"{kick()}<div><h1>¿Qué reemplaza a ingress-nginx?<br><em>Depende de lo que ya tengas.</em></h1>"
-        f"<p class='sub' style='margin-top:44px;max-width:640px'>Documentación oficial y casos reales de CERN, Boeing, Zapier y Qovery.</p></div>"
-        f"{foot(1)}")
+        f"<p class='sub' style='margin-top:44px;max-width:520px'>Documentación oficial y casos reales de CERN, Boeing, Zapier y Qovery.</p></div>"
+        f"<img class='av' src='file://{POSES}/explicando.png' width='400' style='right:30px;bottom:160px'>{foot(1)}")
 
 def s2():
     return shell(f"{kick()}<div><h2>Qué se retiró, y qué no</h2><ul class='l'>"
@@ -141,7 +141,7 @@ def s9():
         "<li style='font-size:29px;padding:13px 0 13px 40px'><b>Casos:</b> CNCF (16 abr y 25 may 2026), Zapier (12 dic 2025), Qovery (feb y oct 2026)</li></ul>"
         "<p class='src' style='font-size:27px'>Los enlaces completos están en el texto del post.</p>"
         "<p style='font-family:Lora,serif;font-weight:700;font-size:62px;line-height:1.15;margin-top:36px;max-width:560px'>¿Qué elegiste <em style='color:#0F766E'>y por qué?</em></p></div>"
-        f"{foot(9)}")
+        f"<img class='av' src='file://{POSES}/pregunta.png' width='380' style='right:30px;bottom:160px'>{foot(9)}")
 
 SLIDES = [s1, s2, s3, s4, s5, s6, s7, s8, s9]
 

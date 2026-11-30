@@ -1,118 +1,64 @@
 {
   "nombre": "avatar-fieltro-miguel",
-  "version": "v4",
-  "descripcion": "Fuente unica de verdad del avatar de Miguel Fruto (migfru): muneco de fieltro / papel recortado en capas. make_avatar.py lee este JSON y produce siempre el mismo SVG/PNG. Para cambiar el avatar se edita este archivo, no el generador.",
-  "uso": "python3 -I tools/make_avatar.py tools/avatar_spec.json salida_dir  ->  avatar.svg, avatar.png (transparente), avatar_cabeza.png (insignia), avatar_capas/*.png (una por parte, para animar)",
-  "referencia_visual": {
-    "estilo": "Personaje de fieltro y papel recortado, en capas apiladas con sombra propia, con grano de fieltro visible (relieve), colores calidos y mate. Proporciones de muneco (cabeza grande y ancha, cuerpo corto).",
-    "rasgos_miguel": [
-      "cabello oscuro corto, desordenado, formado por hojas/puntas de papel superpuestas en 3 filas (trasera larga, media, frontal corta hacia arriba)",
-      "cejas gruesas, oscuras, inclinadas hacia el centro (gesto serio y tranquilo)",
-      "ojos oscuros con parpado plano y pesado, un pequeno brillo crema",
-      "nariz corta y redondeada, tono un poco mas oscuro que la cara",
-      "barba completa castana oscura que cubre mandibula y mejillas, con escamas de fieltro en el borde inferior, y bigote",
-      "oreja grande y redonda visible a la izquierda de la imagen",
-      "polo azul marino con cuello de dos solapas, boton central y costuras punteadas",
-      "gafas oscuras colgando del cuello de la camisa, lado izquierdo de la imagen"
-    ],
-    "no_hacer": [
-      "no usar degradados suaves tipo emoji ni contornos negros gruesos",
-      "no mezclar tonos verdes o aceitunados en el cabello: solo castanos oscuros",
-      "el flequillo nunca tapa las cejas ni los ojos",
-      "no cambiar proporciones, paleta ni textura entre piezas; no inventar accesorios",
-      "el avatar es solo del perfil personal (migfru); nunca en la pagina de DevUp"
-    ]
+  "version": "v5-ia",
+  "estado": "aprobado por Miguel el 29 nov 2026 (version caricatura)",
+  "uso": "Biblia del personaje. Para generar una pose nueva se copia LITERAL el bloque 'personaje' + 'estilo' + 'reglas' en el prompt (ver 'plantilla_prompt'). Solo cambia 'poses'. Preferir generar varias poses juntas en una hoja 3x3 (consistencia maxima) y recortar con tools/cut_poses.py.",
+  "generacion": {
+    "herramienta": "Figma MCP generate_image",
+    "modelo": "gpt-image-2.5-flare",
+    "archivo_figma": "Avatar fieltro migfru",
+    "formato_hoja": "1024x1024, cuadricula 3x3 con separadores crema; cada celda ~335 px",
+    "plantilla_prompt": "Character expression and pose sheet: a perfectly even 3x3 grid of nine square panels, separated by thin plain cream gutters, the SAME character in every panel, identical face, hair, beard and proportions. Style: {estilo}. Character: {personaje}. Each panel shows him from the waist up, centered, with a plain warm cream background (#F5F1E8). Panels in reading order: {poses}. No text, no numbers, no logos.",
+    "referencias": ["images/personal-v2/avatar/hoja_poses_v1.png", "images/personal-v2/avatar/referencia_aprobada.png"]
   },
-  "lienzo": {"ancho": 600, "alto": 700},
-  "exportar": {
-    "png_escala": 1,
-    "fondo_png": "transparente",
-    "insignia_cabeza": {"caja": [50, 40, 550, 540], "tamano": 500, "fondo": "#E9DFC9"},
-    "capas_animables": ["torso", "cuello", "collar", "gafas", "oreja", "oreja-der", "cabeza", "barba", "bigote", "boca", "nariz", "cejas", "ojo-izq", "ojo-der", "cabello"]
+  "estilo": "stylized caricature made of handcrafted felt and cut paper, stop-motion papercraft look, photographic render with visible felt fibers and soft drop shadows",
+  "personaje": "Latin American man in his 30s, slightly oversized head, warm tan-brown felt skin, short dark brown spiky hair built from overlapping pointed felt leaf shapes swept upward, very thick bold straight dark eyebrows, dark brown almond eyes with heavy relaxed upper eyelids, short rounded nose, full neatly trimmed dark brown chunky felt beard and mustache, big rounded ears",
+  "rasgos_fijos": {
+    "piel": "tostada calida, fieltro (#C98B57 aprox.)",
+    "cabello": "castano muy oscuro, corto, puntas de hojas de fieltro hacia arriba",
+    "cejas": "muy gruesas, rectas, oscuras",
+    "ojos": "castano oscuro, almendrados, parpado superior pesado y relajado",
+    "nariz": "corta y redondeada",
+    "barba": "completa, castano oscuro, recortada, con bigote",
+    "orejas": "grandes y redondas",
+    "proporcion": "cabeza ligeramente grande (caricatura), cuerpo normal"
   },
-  "paleta": {
-    "piel_clara": "#F0B679", "piel_media": "#E5A468", "piel_sombra": "#D28F55", "piel_oreja": "#E7A86B", "piel_oreja_interna": "#CC8B52", "piel_cuello": "#C4864E", "rubor": "#D98448",
-    "cabello_trasero": "#241811",
-    "cabello_fila_trasera": ["#2a1c13", "#302117", "#271a11"],
-    "cabello_fila_media": ["#3a281c", "#35241a", "#3d2a1d"],
-    "cabello_fila_frontal": ["#46322a", "#3f2d20", "#4a342a"],
-    "barba_base": "#52382A", "barba_escamas": ["#4a3124", "#563b2b", "#3f2a1f"], "barba_interior": "#3C291D", "bigote": "#3A271B",
-    "ceja": "#2B1D14", "ojo": "#241A14", "parpado": "#0E0905", "brillo_ojo": "#F3E6D0", "boca": "#B2604A",
-    "camisa_clara": "#3A4C9C", "camisa_media": "#2F3F86", "camisa_oscura": "#1F2A5F", "camisa_linea": "#141C47", "boton": "#0E1537", "costura": "#C9D0FF",
-    "gafas_marco": "#23252F", "gafas_cordon": "#17181F", "gafas_lente": "#5D6477",
-    "contorno": "#0000002a"
+  "ropa": {
+    "regla": "La ropa puede variar segun la pieza. Opciones aprobadas: polo azul marino de fieltro, sueter gris, camiseta gris, camisa azul claro, buzo con capota gris. Sin logos ni texto.",
+    "accesorio_opcional": "gafas oscuras colgando del cuello de la camisa"
   },
-  "textura_fieltro": {
-    "baseFrequency": 0.85, "numOctaves": 4, "seed": 9,
-    "surfaceScale": 2.4, "diffuseConstant": 1.05,
-    "luz": {"azimuth": 235, "elevation": 58},
-    "nota": "Relieve de fibra: ruido fractal -> luz difusa -> multiplicado sobre el color. Se aplica una sola vez al grupo completo."
+  "reglas": [
+    "misma cara, cabello, barba y proporciones en todas las imagenes",
+    "fondo liso crema #F5F1E8, sin escenario salvo que la pieza lo pida",
+    "plano de cintura hacia arriba, personaje centrado",
+    "sin texto, numeros ni logos dentro de la imagen",
+    "solo cuenta personal (Miguel Fruto · migfru); nunca en DevUp"
+  ],
+  "poses": {
+    "celebrando": "celebrating, both fists raised, big happy smile",
+    "explicando": "explaining, index finger raised, confident",
+    "atencion": "attentive and surprised, eyebrows raised, leaning forward",
+    "duda": "doubtful, hand on chin, one eyebrow raised, skeptical",
+    "esfuerzo": "great effort, carrying a heavy cardboard box, straining, small sweat drops",
+    "trabajando": "working, typing on a small felt laptop, focused",
+    "pregunta": "asking a question, palms open, shrugging, curious look",
+    "concentrado": "concentrated, squinting at a paper document, pen in hand",
+    "cansado": "tired, holding a coffee mug, sleepy half-closed eyes"
   },
-  "sombras": {
-    "cut":  {"dx": 3,   "dy": 6, "std": 3.2, "color": "#1e1208", "opacidad": 0.5},
-    "cutS": {"dx": 1.6, "dy": 3, "std": 1.7, "color": "#1e1208", "opacidad": 0.5}
+  "hoja_v1_orden": ["celebrando", "explicando", "atencion", "duda", "esfuerzo", "trabajando", "pregunta", "concentrado", "cansado"],
+  "tono_a_pose": {
+    "informacion / dato / guia": "explicando",
+    "pregunta abierta a la audiencia": "pregunta",
+    "duda / riesgo / escepticismo": "duda",
+    "dato sorprendente / alerta": "atencion",
+    "analisis / leer documentos / costos": "concentrado",
+    "consejo practico / manos a la obra": "trabajando",
+    "migracion / trabajo pesado / mucho esfuerzo": "esfuerzo",
+    "incidentes / madrugadas / guardias": "cansado",
+    "anuncio / evento / logro": "celebrando"
   },
-  "degradados": {
-    "skin": {"x1": 0.2, "y1": 0, "x2": 0.8, "y2": 1, "paradas": [[0, "#F0B679"], [0.6, "#E5A468"], [1, "#D28F55"]]},
-    "navy": {"x1": 0, "y1": 0, "x2": 0, "y2": 1, "paradas": [[0, "#2f3f86"], [1, "#1f2a5f"]]}
-  },
-  "semilla_aleatoria": 5,
-  "capas": [
-    {"tipo": "grupo", "id": "torso", "capas": [
-      {"tipo": "path", "d": "M40 700 C 48 612 100 570 190 552 L 410 552 C 500 570 552 612 560 700 Z", "fill": "url(#navy)", "stroke": "contorno", "stroke_width": 2, "filtro": "cut"},
-      {"tipo": "path", "d": "M300 612 L 300 700", "fill": "none", "stroke": "#141C47", "stroke_width": 5},
-      {"tipo": "circle", "cx": 300, "cy": 640, "r": 7, "fill": "#0E1537"},
-      {"tipo": "circle", "cx": 300, "cy": 676, "r": 7, "fill": "#0E1537"},
-      {"tipo": "path", "d": "M118 596 C 150 622 162 660 160 700", "fill": "none", "stroke": "#C9D0FF", "stroke_width": 3, "dash": "8 7", "opacity": 0.38},
-      {"tipo": "path", "d": "M482 596 C 450 622 438 660 440 700", "fill": "none", "stroke": "#C9D0FF", "stroke_width": 3, "dash": "8 7", "opacity": 0.38}
-    ]},
-    {"tipo": "path", "id": "cuello", "d": "M238 480 L 238 566 C 268 592 332 592 362 566 L 362 480 Z", "fill": "#C4864E", "stroke": "contorno", "stroke_width": 2, "filtro": "cutS"},
-    {"tipo": "grupo", "id": "collar", "capas": [
-      {"tipo": "path", "d": "M206 548 L 300 612 L 258 668 L 170 576 Z", "fill": "#3A4C9C", "stroke": "contorno", "stroke_width": 2, "filtro": "cut"},
-      {"tipo": "path", "d": "M394 548 L 300 612 L 342 668 L 430 576 Z", "fill": "#2F3F86", "stroke": "contorno", "stroke_width": 2, "filtro": "cut"}
-    ]},
-    {"tipo": "grupo", "id": "gafas", "transform": "rotate(-6 236 640)", "capas": [
-      {"tipo": "path", "d": "M222 596 L 246 590 L 262 668 L 236 676 Z", "fill": "#17181F", "stroke": "#00000055", "stroke_width": 1.5, "filtro": "cutS"},
-      {"tipo": "rect", "x": 214, "y": 650, "w": 58, "h": 62, "rx": 16, "fill": "#23252F", "stroke": "#00000066", "stroke_width": 2, "filtro": "cutS"},
-      {"tipo": "rect", "x": 224, "y": 660, "w": 38, "h": 42, "rx": 11, "fill": "#5D6477", "opacity": 0.55}
-    ]},
-    {"tipo": "grupo", "id": "oreja", "capas": [
-      {"tipo": "path", "d": "M142 290 C 82 280 62 342 84 392 C 98 418 138 418 150 396 Z", "fill": "#E7A86B", "stroke": "contorno", "stroke_width": 2, "filtro": "cutS"},
-      {"tipo": "path", "d": "M128 314 C 104 312 98 346 112 370 C 122 384 136 378 138 364 Z", "fill": "#CC8B52"}
-    ]},
-    {"tipo": "path", "id": "oreja-der", "d": "M470 318 C 510 316 524 352 508 388 C 498 406 476 404 468 392 Z", "fill": "#E1A064", "stroke": "contorno", "stroke_width": 2, "filtro": "cutS"},
-    {"tipo": "path", "id": "pelo-trasero", "d": "M104 300 C 90 160 190 108 300 108 C 410 108 512 160 498 300 L 486 316 L 116 316 Z", "fill": "#241811"},
-    {"tipo": "grupo", "id": "cabeza", "capas": [
-      {"tipo": "path", "d": "M118 262 C 118 196 176 172 300 172 C 424 172 482 196 482 262 L 482 366 C 482 460 414 524 300 524 C 186 524 118 460 118 366 Z", "fill": "url(#skin)", "stroke": "contorno", "stroke_width": 2.5, "filtro": "cut"},
-      {"tipo": "ellipse", "cx": 184, "cy": 396, "rx": 36, "ry": 22, "fill": "#D98448", "opacity": 0.32},
-      {"tipo": "ellipse", "cx": 420, "cy": 396, "rx": 36, "ry": 22, "fill": "#D98448", "opacity": 0.32}
-    ]},
-    {"tipo": "grupo", "id": "barba", "capas": [
-      {"tipo": "path", "d": "M118 330 C 112 450 190 520 300 526 C 410 520 488 450 482 330 C 466 372 444 392 420 398 C 396 388 350 384 300 384 C 250 384 204 388 180 398 C 156 392 134 372 118 330 Z", "fill": "#52382A", "stroke": "contorno", "stroke_width": 2, "filtro": "cut"},
-      {"tipo": "fila_hojas", "arco": {"cx": 300, "cy": 392, "rx": 176, "ry": -124, "t_ini": -64, "t_paso": 10.6, "cantidad": 13}, "angulo": {"base": 180, "mult": -0.55, "jitter": 6}, "largo": [26, 38], "ancho": [34, 44], "curva": [-3, 3], "colores": "barba_escamas", "sombra": "cutS"},
-      {"tipo": "path", "d": "M168 410 C 200 466 250 490 300 492 C 350 490 400 466 432 410 C 400 436 350 446 300 446 C 250 446 200 436 168 410 Z", "fill": "#3C291D", "filtro": "cutS"}
-    ]},
-    {"tipo": "path", "id": "bigote", "d": "M204 440 C 240 410 282 414 300 430 C 318 414 360 410 396 440 C 380 466 332 462 300 452 C 268 462 220 466 204 440 Z", "fill": "#3A271B", "stroke": "contorno", "stroke_width": 1.5, "filtro": "cutS"},
-    {"tipo": "path", "id": "boca", "d": "M266 466 C 288 476 312 476 334 466 C 328 484 312 490 300 490 C 288 490 272 484 266 466 Z", "fill": "#B2604A", "stroke": "contorno", "stroke_width": 1.5, "filtro": "cutS"},
-    {"tipo": "path", "id": "nariz", "d": "M286 352 C 280 388 272 408 288 420 C 296 426 304 426 312 420 C 328 408 320 388 314 352 Z", "fill": "#D18B52", "stroke": "contorno", "stroke_width": 1.5, "filtro": "cutS"},
-    {"tipo": "grupo", "id": "cejas", "filtro": "cutS", "capas": [
-      {"tipo": "path", "d": "M170 292 C 204 262 256 266 282 296 L 276 320 C 252 296 208 296 178 318 Z", "fill": "#2B1D14", "stroke": "#00000030", "stroke_width": 1.5},
-      {"tipo": "path", "d": "M318 296 C 344 266 396 262 430 292 L 422 318 C 392 296 348 296 324 320 Z", "fill": "#2B1D14", "stroke": "#00000030", "stroke_width": 1.5}
-    ]},
-    {"tipo": "grupo", "id": "ojo-izq", "capas": [
-      {"tipo": "path", "d": "M184 336 C 208 320 252 320 276 336 L 270 360 C 252 374 208 374 190 360 Z", "fill": "#241A14", "stroke": "#0000003a", "stroke_width": 1.5, "filtro": "cutS"},
-      {"tipo": "ellipse", "cx": 240, "cy": 352, "rx": 7, "ry": 4.5, "fill": "#F3E6D0", "opacity": 0.9},
-      {"tipo": "path", "d": "M180 338 C 206 316 254 316 280 338", "fill": "none", "stroke": "#0E0905", "stroke_width": 8, "linecap": "round"}
-    ]},
-    {"tipo": "grupo", "id": "ojo-der", "capas": [
-      {"tipo": "path", "d": "M324 336 C 348 320 392 320 416 336 L 410 360 C 392 374 348 374 330 360 Z", "fill": "#241A14", "stroke": "#0000003a", "stroke_width": 1.5, "filtro": "cutS"},
-      {"tipo": "ellipse", "cx": 380, "cy": 352, "rx": 7, "ry": 4.5, "fill": "#F3E6D0", "opacity": 0.9},
-      {"tipo": "path", "d": "M320 338 C 346 316 394 316 420 338", "fill": "none", "stroke": "#0E0905", "stroke_width": 8, "linecap": "round"}
-    ]},
-    {"tipo": "grupo", "id": "cabello", "capas": [
-      {"tipo": "fila_hojas", "id": "fila-trasera", "arco": {"cx": 300, "cy": 246, "rx": 178, "ry": 70, "t_ini": -88, "t_paso": 12.6, "cantidad": 15}, "angulo": {"base": 0, "mult": 1.15, "jitter": 7}, "largo": [62, 92], "ancho": [40, 54], "curva": [0, 0], "colores": "cabello_fila_trasera", "sombra": "cutS"},
-      {"tipo": "fila_hojas", "id": "fila-media", "arco": {"cx": 300, "cy": 262, "rx": 160, "ry": 66, "t_ini": -78, "t_paso": 12.8, "cantidad": 13}, "angulo": {"base": 0, "mult": 1.0, "jitter": 9}, "largo": [54, 78], "ancho": [38, 50], "curva": [-5, 5], "colores": "cabello_fila_media", "sombra": "cutS"},
-      {"tipo": "fila_hojas", "id": "fila-frontal", "arco": {"cx": 300, "cy": 232, "rx": 134, "ry": 24, "t_ini": -66, "t_paso": 13.2, "cantidad": 11}, "angulo": {"base": 0, "mult": 0.8, "jitter": 8}, "largo": [40, 56], "ancho": [34, 44], "curva": [-4, 4], "colores": "cabello_fila_frontal", "sombra": "cutS"}
-    ]}
-  ]
+  "archivos": {
+    "poses_png": "images/personal-v2/avatar/poses/<pose>.png (con bordes difuminados a crema)",
+    "tarjeta": "tools/make_personal.py con campo \"pose\" en la pieza"
+  }
 }

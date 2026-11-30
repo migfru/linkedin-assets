@@ -3,7 +3,7 @@
 Uso: python3 -I make_personal.py piezas.json salida_dir"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
-HEAD = str(Path(__file__).resolve().parent.parent / 'images/personal-v2/avatar/avatar_fieltro_v4_cabeza.png')
+POSES = Path(__file__).resolve().parent.parent / 'images/personal-v2/avatar/poses'
 from html import escape
 
 CSS = """
@@ -20,18 +20,21 @@ ol{list-style:none}
 ol li{display:flex;gap:34px;align-items:baseline;font-size:41px;line-height:1.3;padding:22px 0;border-top:1px solid rgba(31,41,51,.25)}
 ol li b{font-family:'Lora',serif;font-size:46px;color:#0F766E;font-weight:600;min-width:70px}
 .num{font-family:'Lora',serif;font-size:260px;font-weight:700;color:#0F766E;line-height:.9;opacity:.9}
-.badge{position:absolute;top:20px;right:110px;width:150px;height:150px;border-radius:50%;border:5px solid #B98B5E;overflow:hidden;box-shadow:0 4px 10px rgba(60,40,20,.25)}
-.badge img{width:100%;height:100%;display:block}
+.pose{position:absolute;right:-10px;bottom:-14px;width:540px}
+body.conpose h1{font-size:74px}
+body.conpose ol{max-width:400px;position:relative;z-index:2}
+body.conpose ol li{font-size:32px;gap:22px;padding:16px 0}
+body.conpose ol li b{font-size:36px;min-width:52px}
 .foot{font-family:'Lora',serif;font-style:italic;font-size:34px;color:#52606D;display:flex;justify-content:space-between}
 """
 
-def shell(inner): return f"<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{inner}</body></html>"
+def shell(inner, cls=""): return f"<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><style>{CSS}</style></head><body class='{cls}'>{inner}</body></html>"
 
 def card(p):
     acc = f"<br><em>{escape(p['accent'])}</em>" if p.get("accent") else ""
     items = "".join(f"<li><b>{i+1:02d}</b><span>{escape(t)}</span></li>" for i, t in enumerate(p.get("items", [])))
-    badge = f"<div class='badge'><img src='file://{HEAD}'></div>" if p.get("avatar") else ""
-    return shell(f"{badge}<div><div class='kick'>{escape(p.get('kicker',''))}</div><h1>{escape(p['title'])}{acc}</h1></div><ol>{items}</ol><div class='foot'><span>— Miguel Fruto · migfru</span></div>")
+    pose = f"<img class='pose' src='file://{POSES / (p['pose'] + '.png')}'>" if p.get("pose") else ""
+    return shell(f"{pose}<div><div class='kick'>{escape(p.get('kicker',''))}</div><h1>{escape(p['title'])}{acc}</h1></div><ol>{items}</ol><div class='foot'><span>— Miguel Fruto · migfru</span></div>", "conpose" if p.get("pose") else "")
 
 def slide(p, i, n, s):
     if i == 0:
