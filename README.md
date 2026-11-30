@@ -13,3 +13,13 @@ Imágenes y PDFs de carrusel para publicaciones de LinkedIn (cuenta personal y p
 - Poses generadas en una sola hoja 3x3 (`images/personal-v2/avatar/hoja_poses_v1.png`) para que la cara no cambie; recorte con `python3 -I tools/cut_poses.py hoja.png tools/avatar_spec.json images/personal-v2/avatar/poses`.
 - Tarjeta con pose: en la pieza JSON agrega `"pose": "<nombre>"` (celebrando, explicando, atencion, duda, esfuerzo, trabajando, pregunta, concentrado, cansado).
 - Solo para la cuenta personal; nunca en DevUp.
+
+## Tremo, mascota de DevUp (`images/devup/tremo/`)
+Solo para la página de DevUp; nunca en la cuenta personal. Cachorro de oso de anteojos con cinco distintivos obligatorios:
+flecha ^ crema en el pecho, manchas en forma de llaves { } en los ojos, anteojos redondos azules, chaleco azul profundo abierto y placa "v1.0".
+Paleta: #0A1628, #15458C, #1E88E5, #90CAF9, #F4E4C4 (+ blanco en brillos y placa).
+- `tremo_master.svg/png`: referencia oficial plana a 5 colores.
+- `tremo_1tinta`, `tremo_silueta`, `tremo_sticker` (contorno blanco para fondos oscuros).
+- `tremo_vinilo_base.png`: base 3D para posts; `tremo_plastilina_base.png`: base para videos.
+- `referencias/`: giro 360, expresiones, construcción y detalles (con fallas anotadas en la guía; el master manda).
+No usar fieltro para Tremo: el fieltro es la técnica del avatar de la cuenta personal.
