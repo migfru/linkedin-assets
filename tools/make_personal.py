@@ -25,6 +25,7 @@ body.conpose h1{font-size:74px}
 body.conpose ol{max-width:400px;position:relative;z-index:2}
 body.conpose ol li{font-size:32px;gap:22px;padding:16px 0}
 body.conpose ol li b{font-size:36px;min-width:52px}
+.cpose h1,.cpose h2,.cpose p.body{max-width:600px;position:relative;z-index:2}
 .foot{font-family:'Lora',serif;font-style:italic;font-size:34px;color:#52606D;display:flex;justify-content:space-between}
 """
 
@@ -42,7 +43,13 @@ def slide(p, i, n, s):
     else:
         body = f"<p class='body'>{escape(s['body'])}</p>" if s.get("body") else ""
         mid = f"<div class='num'>{i}</div><h2>{escape(s['title'])}</h2>{body}"
-    return shell(f"<div class='kick'>{escape(p.get('kicker',''))}</div><div>{mid}</div><div class='foot'><span>— Miguel Fruto · migfru</span><span>{i+1} / {n}</span></div>")
+    pose = ""
+    cls = ""
+    pn = p.get("pose") if i in (0, n - 1) else None
+    if pn:
+        pose = f"<img class='pose' style='width:430px' src='file://{POSES / (pn + '.png')}'>"
+        cls = "cpose"
+    return shell(f"{pose}<div class='kick'>{escape(p.get('kicker',''))}</div><div>{mid}</div><div class='foot'><span>— Miguel Fruto · migfru</span><span>{i+1} / {n}</span></div>", cls)
 
 def shot(html, out):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
