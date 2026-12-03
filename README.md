@@ -18,6 +18,7 @@ Imágenes y PDFs de carrusel para publicaciones de LinkedIn (cuenta personal y p
 Solo para la página de DevUp; nunca en la cuenta personal. Cachorro de oso de anteojos con cinco distintivos obligatorios:
 flecha ^ crema en el pecho, manchas en forma de llaves { } en los ojos, anteojos redondos azules, chaleco azul profundo abierto y placa "v1.0".
 Paleta institucional: #17213A, #0A8A9B, #06C6D8, #9BEAF2, #F4E4C4 (+ blanco en brillos y placa).
+- Informes de vulnerabilidades (semanal y mensual): `images/devup/tremo/poses/D-lupa_buscando.png` (lupa, mirada atenta; uso normal) y `D-lupa_sorpresa.png` (lupa, cara de asombro; solo si el informe incluye algo que subió a crítico o alto). Vinilo 3D, 1024x1024, fondo off-white; salen sin recorte, se adjuntan como imagen del post.
 - `tremo_master.svg/png`: referencia oficial plana a 5 colores.
 - `tremo_1tinta`, `tremo_silueta`, `tremo_sticker` (contorno blanco para fondos oscuros).
 - `tremo_vinilo_base.png`: base 3D para posts; `tremo_plastilina_base.png`: base para videos.
