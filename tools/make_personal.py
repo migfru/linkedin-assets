@@ -42,7 +42,7 @@ def slide(p, i, n, s):
         mid = f"<h1 style='font-size:92px'>{escape(s['title'])}</h1>"
     else:
         body = f"<p class='body'>{escape(s['body'])}</p>" if s.get("body") else ""
-        mid = f"<div class='num'>{i}</div><h2>{escape(s['title'])}</h2>{body}"
+        mid = f"<div class='num'>{s.get('num', i)}</div><h2>{escape(s['title'])}</h2>{body}"
     pose = ""
     cls = ""
     pn = p.get("pose") if i in (0, n - 1) else None
