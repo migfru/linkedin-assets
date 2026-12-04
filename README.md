@@ -52,6 +52,8 @@ Voz y ritmo:
 - No repitas muletillas entre posts de los últimos 14 días en el mismo canal.
 - Tildes, signos de apertura (¿ ¡) y concordancia correctos; comillas rectas.
 
+Regla de cifras (decidida por Miguel el 4-dic-2026, tras corregir a mano el post de repatriación de nube del 4-dic): al comparar dos cifras, usa el mismo tipo de dato en ambas (exacta con exacta, redondeada con redondeada) y cita las palabras de la fuente. No uses "bajó", "subió", "creció", "cayó" ni "se disparó" si la fuente no da las dos cifras exactas o si la diferencia es pequeña (en cuyo caso di "cambió poco" o cita los dos números sin verbo de tendencia). No conviertas "un tercio", "casi la mitad" o "cerca de" en un número exacto, ni calcules diferencias que la fuente no da (si las calculas tú, di "cálculo propio"). Sin cuantificadores vagos ("la mayoría": di la cifra, por ejemplo "dos de cada tres"). Si las dos cifras vienen de encuestas o muestras distintas, dilo y no afirmes tendencia. Aplica a todos los posts de las tres cuentas (personal, DevUp y Katryn), incluidos CVE, seguimientos, Radar y cobertura de eventos, y revísala también al corregir posts ya programados.
+
 Comprobación final: ¿alguna frase serviría igual en otro post? Bórrala o hazla específica. ¿Dice algo de lo que Miguel o DevUp "hacen" o "ven" que nadie contó? Quítalo. ¿Cambió algún dato verificado? Si sí, revierte ese cambio.
 
 ## Servicio de nube de la semana (sección fija; aprobada por Miguel el 3-dic-2026)
