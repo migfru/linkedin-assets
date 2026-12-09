@@ -56,6 +56,15 @@ Regla de cifras (decidida por Miguel el 4-dic-2026, tras corregir a mano el post
 
 Comprobación final: ¿alguna frase serviría igual en otro post? Bórrala o hazla específica. ¿Dice algo de lo que Miguel o DevUp "hacen" o "ven" que nadie contó? Quítalo. ¿Cambió algún dato verificado? Si sí, revierte ese cambio.
 
+### Sin narrar la verificación, y backlog (regla de Miguel, 8-dic-2026; prevalece sobre cualquier instrucción contraria de este README o de las tareas)
+- Aplica a todo texto publicable de todas las cuentas: post, tarjeta, carrusel y alt text.
+- Nunca decir qué se pudo o no leer, abrir, citar, confirmar o probar. Prohibido, por ejemplo: "no lo he probado", "todavía no he migrado ninguno", "no la cito aquí", "no voy a inventarlo", "no lo pude verificar", "esto es lo que dice el blog", "razonamiento mío", y sus versiones en inglés. Tampoco inventar que se probó o se vio algo.
+- Se mantienen las precisiones de ingeniero: región, fecha del precio, quién publica una cifra, qué no incluye un cálculo.
+- Dato secundario sin verificar: se omite y la frase se reescribe. Si el post depende de ese dato: no se programa (si ya estaba programado, pasa a borrador) hasta que Miguel lo cierre.
+- Backlog: ideas de Buffer (create_idea; privado). Título "PENDIENTE · <cuenta> · <tema>". Texto: borrador del post, qué verificar, fuente consultada y fecha deseada. Revisar antes list_ideas para no duplicar. No guardar el backlog en este repo.
+- Cada vez que se agregue algo al backlog: avisar a Miguel con PushNotification.
+- Cierre: Miguel cambia el título a "LISTO · ...". La rutina diaria programa esas ideas en el siguiente hueco, revisando antes que no estén ya programadas o publicadas.
+
 ## Servicio de nube de la semana (sección fija; aprobada por Miguel el 3-dic-2026)
 - PERSONAL: cada jueves, carrusel PDF (pose del avatar en portada y cierre) "Servicio de nube: <nombre>", voz de Miguel (arquitecto de soluciones certificado en AWS). Empieza por AWS y compara con Azure y Google Cloud. DEVUP: el viernes siguiente (12:30), versión corta con otro ángulo (costos y arquitectura de referencia), texto o tarjeta; voz de empresa. Primer servicio: Amazon S3 (jueves 10-dic-2026 en personal y viernes 11-dic-2026 en DevUp). Después, servicios que Miguel elija o, si no hay indicación, uno distinto cada semana (por ejemplo SQS, Lambda, EKS, DynamoDB, CloudFront).
 - Siete partes (una o más páginas por parte): (1) cómo se llama y por qué se llama así; (2) para qué sirve; (3) para qué no sirve; (4) otras opciones dentro de la misma nube y para qué serviría cada una; (5) costos asociados y comparados con las otras opciones; (6) qué ofrecen las otras nubes (Azure, Google Cloud); (7) arquitecturas de referencia y casos de uso. Página de cierre con una pregunta o invitación concreta.
