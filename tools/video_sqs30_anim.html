@@ -1,0 +1,69 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#F5F1E8">
+<canvas id=c width=1080 height=1350></canvas>
+<script>
+const W=1080,H=1350,c=document.getElementById('c'),g=c.getContext('2d');
+const INK='#1F2933',GR='#0F766E',GY='#52606D',BG='#F5F1E8',LG='#CDE7E3',RED='#B4442F';
+const imgs={};function load(n,u){return new Promise(r=>{const i=new Image();i.onload=()=>{imgs[n]=i;r()};i.src=u})}
+const SC=[[0,4.5],[4.5,11],[11,18],[18,24],[24,27.5],[27.5,31]];
+function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function wrap(t,x,y,w,lh,font,col,al){g.font=font;g.fillStyle=col;g.textAlign=al||'left';const ws=t.split(' ');let l='';for(const s of ws){const a=l?l+' '+s:s;if(g.measureText(a).width>w&&l){g.fillText(l,x,y);y+=lh;l=s}else l=a}g.fillText(l,x,y);return y+lh}
+function rr(x,y,w,h,r,fill,stroke,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=lw||3;g.strokeStyle=stroke;g.stroke()}}
+const LORA="'Lora',serif",SANS="'DM Sans',sans-serif";
+function frame(){g.fillStyle=BG;g.fillRect(0,0,W,H);g.fillStyle=GR;g.fillRect(0,0,36,H);
+ g.font="italic 32px "+LORA;g.fillStyle=GY;g.textAlign='left';g.fillText('Miguel Fruto · migfru',90,H-50);}
+function head(k,t,u,d){g.font="italic 34px "+LORA;g.fillStyle=GR;g.textAlign='left';g.fillText(k,90,120);g.fillStyle=INK;g.fillRect(90,142,900,3);
+ wrap(t,90,230,900,66,"600 56px "+LORA,INK)}
+function river(y,t,x0,x1,col){g.save();g.beginPath();for(let x=x0;x<=x1;x+=8){const yy=y+14*Math.sin(x/70+t*2);x==x0?g.moveTo(x,yy-46):g.lineTo(x,yy-46)}
+ for(let x=x1;x>=x0;x-=8){g.lineTo(x,y+14*Math.sin(x/70+t*2)+46)}g.closePath();g.fillStyle=col||LG;g.fill();
+ g.strokeStyle='#FFFFFF88';g.lineWidth=3;for(let k=0;k<3;k++){g.beginPath();for(let x=x0;x<=x1;x+=8){const yy=y+(k-1)*26+10*Math.sin(x/60+t*2.4+k);x==x0?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}g.restore()}
+function pkt(x,y,s,col,a,lab){g.save();g.globalAlpha=a==null?1:a;rr(x-s/2,y-s/2,s,s,8,col||GR);g.fillStyle='#fff';g.fillRect(x-s/2+6,y-3,s-12,6);if(lab){g.font="600 20px "+SANS;g.fillStyle=INK;g.textAlign='center';g.fillText(lab,x,y-s/2-8)}g.restore()}
+function box(x,y,w,h,t,col){rr(x,y,w,h,14,'#fff',col||INK,3);g.font="600 22px "+SANS;g.fillStyle=INK;g.textAlign="center";g.fillText(t,x+w/2,y+h/2+8)}
+function cap(t,y){wrap(t,90,y,900,48,"400 36px "+SANS,'#3E4C59')}
+function avatar(n,x,y,s,u){const i=imgs[n];if(i){const b=Math.sin(u*2)*6;g.drawImage(i,x,y+b,s,s)}}
+
+function mv(x0,x1,t0,t1,u){return x0+(x1-x0)*ease((u-t0)/(t1-t0))}
+function sceneArt(i,u,t){
+ if(i==1){head('Amazon SQS · colas Standard','Se entrega al menos una vez',u);
+  const Y=640;river(Y,t,230,820);box(60,Y-35,170,70,'Productor');box(850,Y-100,170,70,'Consumidor A');box(850,Y+30,170,70,'Consumidor B');
+  if(u<3){pkt(mv(250,700,0,3,u),Y,46,GR)} else {const f=ease((u-3)/2.2);pkt(700+(830-700)*f,Y+(Y-65-Y)*f,40,GR,1-0.1*f);pkt(700+(830-700)*f,Y+(65)*f,40,GR,1-0.1*f)}
+  if(u>5.2){g.font="600 30px "+SANS;g.fillStyle=RED;g.textAlign='center';g.fillText('el mismo mensaje, dos veces',560,Y+140)}
+  cap('Cada mensaje llega al menos una vez. A veces, más de una.',950);
+  g.font="italic 26px "+LORA;g.fillStyle=GY;g.textAlign='left';g.fillText('Fuente: documentación de Amazon SQS',90,1250)}
+ if(i==2){head('Por qué reaparece','El mensaje queda oculto 30 s',u);
+  const Y=640;river(Y,t,230,820);box(850,Y-100,170,70,'Consumidor A');box(850,Y+30,170,70,'Consumidor B');
+  let x,y=Y,a=1,inv=false;
+  if(u<1.5){x=mv(250,810,0,1.5,u)} else if(u<5){x=810;y=Y-65;inv=true} else if(u<6){x=mv(810,700,5,6,u);y=Y-65+(65)*ease(u-5)} else {x=mv(700,810,6,7,u);y=Y+(65)*ease(u-6)}
+  pkt(x,y,44,GR,inv?0.4:1);
+  if(inv){const f=(u-1.5)/3.5;g.strokeStyle=RED;g.lineWidth=6;g.beginPath();g.arc(x,y,42,-Math.PI/2,-Math.PI/2+6.28*(1-f));g.stroke();g.font="600 30px "+SANS;g.fillStyle=RED;g.textAlign='center';g.fillText('30 s por defecto',560,Y-130)}
+  if(u>=6.2){g.font="600 30px "+SANS;g.fillStyle=RED;g.textAlign='center';g.fillText('sin borrar: lo toma otro',560,Y+140)}
+  cap('Si tu consumidor tarda más y no borra el mensaje, vuelve a la cola y otro lo recibe.',950);
+  g.font="italic 26px "+LORA;g.fillStyle=GY;g.textAlign='left';g.fillText('Fuente: documentación de Amazon SQS',90,1250)}
+ if(i==3){head('Qué haría yo','Que procesarlo dos veces dé lo mismo',u);
+  const Y=620;river(Y,t,230,700);box(740,Y-35,190,70,'Consumidor');
+  rr(740,Y+110,250,150,14,'#fff',GR,3);g.font="600 26px "+SANS;g.fillStyle=GR;g.textAlign='center';g.fillText('Ya procesados',865,Y+150);
+  if(u>2){g.font="700 44px "+LORA;g.fillStyle=INK;g.fillText('ID 42',865,Y+215)}
+  if(u<1.6){pkt(mv(250,735,0,1.6,u),Y,46,GR,1,'ID 42')}
+  if(u>3.0&&u<5){const x=mv(250,735,3,4.4,u);pkt(x,Y,46,GR,1,'ID 42');if(u>4.4){g.strokeStyle=RED;g.lineWidth=8;g.beginPath();g.moveTo(690,Y-40);g.lineTo(780,Y+40);g.moveTo(780,Y-40);g.lineTo(690,Y+40);g.stroke();g.font="600 30px "+SANS;g.fillStyle=RED;g.textAlign='center';g.fillText('ya estaba: se ignora',560,Y-110)}}
+  cap('Guarda el identificador del mensaje y revisa antes de cobrar, enviar o escribir.',950)}
+ if(i==4){head('Si el duplicado lo envía el productor','Colas FIFO',u);
+  g.font="700 190px "+LORA;g.fillStyle=GR;g.textAlign='left';g.fillText('5 min',90,520);
+  cap('En FIFO, SQS descarta los duplicados que el productor envíe dentro de esa ventana.',640);
+  g.font="italic 26px "+LORA;g.fillStyle=GY;g.fillText('Fuente: preguntas frecuentes de Amazon SQS',90,1250)}
+}
+async function render(t){
+ let i=SC.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=SC.length-1;const u=t-SC[i][0];
+ frame();const fin=ease(u/0.3),fout=i==5?1:ease((SC[i][1]-t)/0.3);g.globalAlpha=Math.min(fin,fout);
+ if(i==0){g.font="italic 36px "+LORA;g.fillStyle=GR;g.textAlign='left';g.fillText('Amazon SQS',90,120);g.fillStyle=INK;g.fillRect(90,142,900,3);
+  wrap('Tu cola entregó el mismo mensaje dos veces.',90,270,900,92,"700 78px "+LORA,INK);
+  g.font="700 78px "+LORA;g.fillStyle=GR;g.textAlign='left';g.fillText('Y puede pasar.',90,560);
+  const Y=760;river(Y,t,230,820);box(60,Y-35,170,70,'Productor');box(850,Y-90,170,70,'Consumidor');box(850,Y+20,170,70,'Consumidor');
+  if(u<1.8){pkt(mv(250,640,0,1.8,u),Y,46,GR)}else{const f=ease((u-1.8)/1.6);pkt(640+190*f,Y-55*f,40,GR);pkt(640+190*f,Y+55*f,40,GR)}
+  avatar('atencion',560,900,420,u)}
+ else if(i==5){wrap('¿Cómo evitas los duplicados en tus colas?',90,330,900,100,"700 78px "+LORA,INK);
+  wrap('Cuéntame en los comentarios.',90,660,900,52,"400 40px "+SANS,'#3E4C59');avatar('pregunta',420,800,520,u)}
+ else sceneArt(i,u,t);
+ g.globalAlpha=1}
+window.render=render;
+window.ready=Promise.all([document.fonts.load("700 40px Lora"),document.fonts.load("italic 40px Lora"),document.fonts.load("400 40px 'DM Sans'"),document.fonts.load("600 40px 'DM Sans'"),
+ load('atencion','file:///home/claude/linkedin-assets/images/personal-v2/avatar/poses/atencion.png'),load('pregunta','file:///home/claude/linkedin-assets/images/personal-v2/avatar/poses/pregunta.png')]);
+</script>
