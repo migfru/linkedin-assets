@@ -84,3 +84,9 @@ Experimento de idioma: un video en días 4, 8, 12, 16, 20, 24 o 28 va en inglés
 
 ## Ampliación de DevUp (pedida por Miguel el 3-dic-2026)
 DevUp debe mostrar igual o más conocimiento técnico que la cuenta personal. Además de A (agentes de WhatsApp), B (desarrollo de aplicaciones) y C (ciberseguridad), se añaden: D) nube y arquitectura (AWS primero, comparación con Azure y Google Cloud, servicios, arquitecturas de referencia, costos y FinOps); E) DevOps, Kubernetes y SRE; F) datos e IA aplicada (bases de datos, pipelines, RAG, evaluación de modelos, costos de IA); G) IA para programar y calidad de software (herramientas, pruebas, revisión de código, deuda técnica). Afirmación permitida, confirmada por Miguel: DevUp Consulting trabaja con AWS, Kubernetes y DevOps. Sigue prohibido inventar clientes, casos, resultados, precios, experiencia concreta ("lo hicimos con un cliente") y servicios de seguridad. Azure y Google Cloud solo como comparación con datos verificados, sin afirmar que se trabaja con ellas. Reparto: en cada 4 posts seguidos al menos 1 de B, 1 de C y 1 de D a G; la línea A, como máximo 1 de cada 3. Nivel técnico: nombres de servicios, versiones, límites, cifras con fuente, un comando o un esquema pequeño; voz de empresa ("nosotros").
+
+## Fuente oficial pendiente de un permiso (decidido por Miguel el 16-dic-2026)
+Cuando la página oficial quede esperando un permiso que nadie puede aprobar, se puede verificar el dato con dos fuentes secundarias independientes que coincidan y citen esa fuente oficial.
+- Se publica solo lo que ambas confirman; si discrepan o solo hay una, ese dato se omite (si el post depende de él, no se programa).
+- No se intenta abrir la misma página por otra vía (curl, caché o espejo).
+- El resumen final dice qué datos salieron de fuentes secundarias y cuál fue la página oficial pendiente.
